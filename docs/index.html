@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AWS Knowledge Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#f7f9fb;color:#23395d}
+header{background:#232f3e;color:#fff;padding:32px 0 24px 0;font-size:32px;text-align:center;letter-spacing:1px;box-shadow:0 2px 8px rgba(26,42,78,.08)}
+.container{display:flex}
+.sidebar{width:260px;background:#FF9900;height:100vh;position:fixed;overflow:auto;box-shadow:2px 0 8px rgba(26,42,78,.05)}
+.sidebar a{display:block;color:#fff;padding:14px 24px;text-decoration:none;font-size:17px;border-left:4px solid transparent;transition:background .2s,border-left .2s}
+.sidebar a:hover{background:#232f3e;border-left:4px solid #ffcc80}
+.content{margin-left:260px;padding:40px 32px;width:calc(100% - 260px)}
+.section{background:#fff;padding:32px 28px;margin-bottom:32px;border-radius:12px;box-shadow:0 2px 12px rgba(26,42,78,.07)}
+h2{color:#FF9900;font-size:26px;margin-bottom:12px}
+h3{color:#232f3e;font-size:20px;margin-top:24px}
+ul{line-height:1.8}
+table{width:100%;border-collapse:collapse;margin-top:20px;background:#f7f9fb;border-radius:8px;overflow:hidden}
+th,td{border:1px solid #e3e7ed;padding:12px}
+th{background:#FF9900;color:#fff;font-weight:600}
+.mermaid{background:#fff5e6;padding:20px;border-radius:8px;margin-bottom:16px}
+a{color:#c47b10;font-weight:500;text-decoration:underline}
+.infobox{background:#fff5e6;border-left:6px solid #FF9900;padding:16px 20px;margin:18px 0;border-radius:8px;color:#23395d;font-size:16px}
+.tooltip{position:relative;cursor:pointer;border-bottom:1px dotted #FF9900}
+.tooltip .tooltiptext{visibility:hidden;width:220px;background-color:#232f3e;color:#fff;text-align:left;border-radius:6px;padding:10px;position:absolute;z-index:1;bottom:125%;left:50%;margin-left:-110px;opacity:0;transition:opacity .3s;font-size:15px}
+.tooltip:hover .tooltiptext{visibility:visible;opacity:1}
+pre{background:#1e1e2e;color:#cdd6f4;padding:16px 20px;border-radius:8px;overflow-x:auto;font-size:14px;margin-top:12px}
+code{font-family:'Courier New',monospace}
+</style>
+</head>
+<body>
+<header><img src="https://avatars.githubusercontent.com/u/2232217" alt="AWS" style="height:40px;vertical-align:middle;border-radius:8px;margin-right:12px;">AWS – Amazon Web Services Cloud Platform</header>
+<div class="container">
+<div class="sidebar">
+<a href="#overview">Overview</a>
+<a href="#definition">What is AWS</a>
+<a href="#why">Why AWS</a>
+<a href="#workflow">How It Works</a>
+<a href="#stages">Core Services</a>
+<a href="#stage-detail">Service Details</a>
+<a href="#architecture">Architecture</a>
+<a href="#tools">Integrated Tools</a>
+<a href="#getting-started">Getting Started</a>
+<a href="#editions">Pricing Tiers</a>
+<a href="#resources">Study Resources</a>
+</div>
+<div class="content">
+
+<div class="section" id="overview">
+<h2>1. AWS Overview</h2>
+<div class="infobox"><b>Real-World Analogy:</b> AWS is like a massive utility company for computing. Just as you plug into the electrical grid and pay only for what you use, AWS lets you plug into computing power, storage, databases, and networking — on demand, pay-as-you-go, no upfront investment.<br><span style="display:block;margin-top:8px;"><b>FAQ:</b> <span class="tooltip">Do I need to manage physical servers?<span class="tooltiptext">No. AWS manages all the physical infrastructure. You only manage your applications and configurations. This is called "shared responsibility model."</span></span></span></div>
+<ul>
+<li>AWS is the world's <b>largest cloud computing platform</b>, launched by Amazon in 2006.</li>
+<li>It offers <b>200+ services</b> spanning compute, storage, databases, AI/ML, networking, security, and more.</li>
+<li>AWS powers millions of customers including Netflix, NASA, Airbnb, and Fortune 500 companies.</li>
+<li>It operates <b>33 regions</b> and <b>105 availability zones</b> worldwide for high availability.</li>
+<li><span class="tooltip">Why is this important?<span class="tooltiptext">Cloud computing eliminates the need to buy and maintain physical servers, reducing costs by 30-70% and enabling instant global scale.</span></span></li>
+</ul>
+</div>
+
+<div class="section" id="definition">
+<h2>2. What is AWS</h2>
+<ul>
+<li>AWS (Amazon Web Services) is a <b>cloud computing platform</b> providing on-demand IT resources over the internet.</li>
+<li><b>IaaS</b> (Infrastructure as a Service) — Virtual servers, storage, networking (EC2, S3, VPC).</li>
+<li><b>PaaS</b> (Platform as a Service) — Managed platforms for apps (Elastic Beanstalk, Lambda).</li>
+<li><b>SaaS</b> (Software as a Service) — Ready-to-use applications (WorkSpaces, Chime).</li>
+<li>Core principle: <b>Pay-as-you-go</b> — no upfront costs, pay only for resources consumed.</li>
+<li>AWS follows a <b>Shared Responsibility Model</b> — AWS secures the cloud, you secure what's in the cloud.</li>
+</ul>
+</div>
+
+<div class="section" id="why">
+<h2>3. Why Use AWS</h2>
+<ul>
+<li>Without cloud: buying servers takes weeks, costs $10K-$100K+ upfront, and hardware sits idle 80% of the time.</li>
+<li>Scaling on-premise is slow — need to predict capacity months in advance.</li>
+<li>Maintaining datacenters requires specialized teams, power, cooling, and physical security.</li>
+<li>Disaster recovery on-premise is extremely expensive and complex.</li>
+</ul>
+<h3>AWS solves these problems by</h3>
+<ul>
+<li><b>Instant provisioning</b> — launch servers in seconds, not weeks</li>
+<li><b>Elastic scaling</b> — auto-scale up/down based on demand</li>
+<li><b>Global reach</b> — deploy in 33 regions with single clicks</li>
+<li><b>Pay-as-you-go</b> — no upfront costs, pay only for what you use</li>
+<li><b>Managed services</b> — databases, ML, analytics without managing infrastructure</li>
+<li><b>Built-in security</b> — encryption, IAM, compliance certifications (SOC, HIPAA, PCI)</li>
+</ul>
+</div>
+
+<div class="section" id="workflow">
+<h2>4. How AWS Works</h2>
+<div class="mermaid">
+graph LR
+A[Developer/Team] --> B[AWS Console / CLI / SDK]
+B --> C[Choose Region & AZ]
+C --> D[Provision Resources]
+D --> E[Configure Security - IAM & VPC]
+E --> F[Deploy Application]
+F --> G[Monitor with CloudWatch]
+G --> H[Auto Scale Based on Load]
+H --> F
+</div>
+</div>
+
+<div class="section" id="stages">
+<h2>5. AWS Core Services</h2>
+<ul>
+<li><b>EC2</b> <span class="tooltip">(Virtual Servers)<span class="tooltiptext">Elastic Compute Cloud — launch virtual servers in minutes. Choose CPU, RAM, OS. Pay per hour/second.</span></span></li>
+<li><b>S3</b> <span class="tooltip">(Object Storage)<span class="tooltiptext">Simple Storage Service — unlimited, durable storage. Store files, backups, websites. 99.999999999% durability.</span></span></li>
+<li><b>RDS</b> <span class="tooltip">(Managed Databases)<span class="tooltiptext">Relational Database Service — managed MySQL, PostgreSQL, SQL Server. Auto backups, patching, scaling.</span></span></li>
+<li><b>Lambda</b> <span class="tooltip">(Serverless Compute)<span class="tooltiptext">Run code without servers. Pay only when code executes. Auto scales from 0 to millions of requests.</span></span></li>
+<li><b>VPC</b> <span class="tooltip">(Virtual Network)<span class="tooltiptext">Virtual Private Cloud — isolated network in AWS. Control IPs, subnets, route tables, gateways.</span></span></li>
+<li><b>IAM</b> <span class="tooltip">(Identity & Access)<span class="tooltiptext">Identity and Access Management — control who can access what. Users, roles, policies, MFA.</span></span></li>
+<li><b>CloudWatch</b> <span class="tooltip">(Monitoring)<span class="tooltiptext">Monitor resources, set alarms, collect logs. Dashboards for operational visibility.</span></span></li>
+</ul>
+</div>
+
+<div class="section" id="stage-detail">
+<h2>6. Detailed Service Explanation</h2>
+<h3>EC2 — Elastic Compute Cloud</h3>
+<ul>
+<li>Virtual servers (instances) with your choice of OS, CPU, RAM, and storage.</li>
+<li>Instance types: General (t3), Compute (c6), Memory (r6), GPU (p4), Storage (i3).</li>
+<li>Pricing: On-Demand, Reserved (up to 75% savings), Spot (up to 90% savings).</li>
+<li>Auto Scaling Groups automatically adjust instance count based on demand.</li>
+</ul>
+<h3>S3 — Simple Storage Service</h3>
+<ul>
+<li>Object storage with <b>99.999999999% (11 nines)</b> durability.</li>
+<li>Storage classes: Standard, Infrequent Access, Glacier (archive), Intelligent-Tiering.</li>
+<li>Use cases: backups, static websites, data lakes, media hosting.</li>
+</ul>
+<h3>Lambda — Serverless Computing</h3>
+<ul>
+<li>Run code without provisioning servers — upload code, Lambda handles everything.</li>
+<li>Supports Python, Node.js, Java, Go, .NET, Ruby.</li>
+<li>Pay per request (first 1M free) and compute duration.</li>
+<li>Auto-scales from zero to thousands of concurrent executions.</li>
+</ul>
+<h3>IAM — Identity and Access Management</h3>
+<ul>
+<li>Create users, groups, and roles with fine-grained permissions.</li>
+<li>Policies define what actions are allowed/denied on which resources.</li>
+<li>Best practice: <b>least privilege</b> — give minimum permissions needed.</li>
+<li>Enable MFA (Multi-Factor Authentication) on all accounts.</li>
+</ul>
+</div>
+
+<div class="section" id="architecture">
+<h2>7. AWS Architecture</h2>
+<div class="mermaid">
+graph TD
+Users[Users / Internet] --> CF[CloudFront CDN]
+CF --> ALB[Application Load Balancer]
+ALB --> EC2a[EC2 Instance AZ-1]
+ALB --> EC2b[EC2 Instance AZ-2]
+EC2a --> RDS_Primary[(RDS Primary)]
+EC2b --> RDS_Standby[(RDS Standby)]
+RDS_Primary --> RDS_Standby
+EC2a --> S3[S3 Bucket]
+EC2b --> S3
+EC2a --> ElastiCache[ElastiCache Redis]
+EC2b --> ElastiCache
+CloudWatch[CloudWatch] --> EC2a
+CloudWatch --> EC2b
+CloudWatch --> RDS_Primary
+</div>
+<h3>Key Architecture Concepts</h3>
+<ul>
+<li><b>Regions</b> — Geographic areas (us-east-1, eu-west-1) with multiple data centers</li>
+<li><b>Availability Zones</b> — Isolated data centers within a region for fault tolerance</li>
+<li><b>VPC</b> — Your private network in AWS with subnets, route tables, and gateways</li>
+<li><b>Load Balancers</b> — Distribute traffic across multiple instances for high availability</li>
+<li><b>Auto Scaling</b> — Automatically adjust compute capacity based on demand</li>
+<li><b>CloudFront</b> — Global CDN for low-latency content delivery</li>
+</ul>
+</div>
+
+<div class="section" id="tools">
+<h2>8. Tools That Integrate with AWS</h2>
+<table>
+<tr><th>Tool</th><th>Purpose</th><th>Documentation</th></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/761456" alt="Terraform" style="height:24px;vertical-align:middle;"> Terraform</td><td>Infrastructure as Code for AWS resources</td><td><a href="https://developer.hashicorp.com/terraform/docs" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/5429470" alt="Docker" style="height:24px;vertical-align:middle;"> Docker</td><td>Containerize apps for ECS/EKS deployment</td><td><a href="https://docs.docker.com" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/13629408" alt="Kubernetes" style="height:24px;vertical-align:middle;"> Kubernetes (EKS)</td><td>Managed Kubernetes on AWS</td><td><a href="https://kubernetes.io/docs/" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/44036562" alt="GitHub Actions" style="height:24px;vertical-align:middle;"> GitHub Actions</td><td>CI/CD pipelines deploying to AWS</td><td><a href="https://docs.github.com/actions" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/1507452" alt="Ansible" style="height:24px;vertical-align:middle;"> Ansible</td><td>Configuration management for AWS instances</td><td><a href="https://docs.ansible.com" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/3380462" alt="Prometheus" style="height:24px;vertical-align:middle;"> Prometheus</td><td>Monitor AWS workloads and collect metrics</td><td><a href="https://prometheus.io/docs/" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/7195757" alt="Grafana" style="height:24px;vertical-align:middle;"> Grafana</td><td>Visualize AWS CloudWatch metrics</td><td><a href="https://grafana.com/docs/" target="_blank">Docs</a></td></tr>
+<tr><td><img src="https://avatars.githubusercontent.com/u/365230" alt="Datadog" style="height:24px;vertical-align:middle;"> Datadog</td><td>Full-stack monitoring for AWS infrastructure</td><td><a href="https://docs.datadoghq.com" target="_blank">Docs</a></td></tr>
+</table>
+</div>
+
+<div class="section" id="getting-started">
+<h2>9. Getting Started with AWS</h2>
+<ul>
+<li>Create a free AWS account (12 months free tier).</li>
+<li>Enable MFA on your root account.</li>
+<li>Create an IAM user for daily use (never use root).</li>
+<li>Install AWS CLI on your machine.</li>
+<li>Launch your first EC2 instance.</li>
+<li>Create an S3 bucket and upload a file.</li>
+</ul>
+<h3>AWS CLI Quick Start</h3>
+<pre><code># Install AWS CLI (macOS)
+curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
+sudo installer -pkg AWSCLIV2.pkg -target /
+
+# Configure credentials
+aws configure
+# Enter: Access Key ID, Secret Key, Region (us-east-1), Output (json)
+
+# Launch an EC2 instance
+aws ec2 run-instances \
+  --image-id ami-0c02fb55956c7d316 \
+  --instance-type t2.micro \
+  --key-name my-key-pair
+
+# Create an S3 bucket
+aws s3 mb s3://my-unique-bucket-name
+
+# Upload a file
+aws s3 cp myfile.txt s3://my-unique-bucket-name/
+
+# List running instances
+aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId'</code></pre>
+</div>
+
+<div class="section" id="editions">
+<h2>10. AWS Pricing Tiers</h2>
+<table>
+<tr><th>Tier</th><th>Key Features</th><th>Best For</th></tr>
+<tr><td><b>Free Tier</b> (12 months)</td><td>750 hrs EC2 t2.micro, 5GB S3, 750 hrs RDS, 1M Lambda requests/month</td><td>Learning, experimentation, small projects</td></tr>
+<tr><td><b>On-Demand</b></td><td>Pay per hour/second, no commitment, full flexibility</td><td>Variable workloads, development, testing</td></tr>
+<tr><td><b>Reserved Instances</b></td><td>1-3 year commitment, up to 75% discount vs on-demand</td><td>Steady-state production workloads</td></tr>
+<tr><td><b>Spot Instances</b></td><td>Bid on spare capacity, up to 90% discount, can be interrupted</td><td>Batch processing, fault-tolerant workloads</td></tr>
+<tr><td><b>Savings Plans</b></td><td>Flexible commitment ($/hr), up to 72% savings, applies across services</td><td>Organizations with predictable spend</td></tr>
+</table>
+</div>
+
+<div class="section" id="resources">
+<h2>11. Study Resources</h2>
+<ul>
+<li><a href="https://docs.aws.amazon.com/" target="_blank">Official AWS Documentation</a> — Complete reference for all 200+ services</li>
+<li><a href="https://aws.amazon.com/getting-started/" target="_blank">AWS Getting Started</a> — Hands-on tutorials for beginners</li>
+<li><a href="https://explore.skillbuilder.aws/" target="_blank">AWS Skill Builder</a> — Free official training courses and labs</li>
+<li><a href="https://aws.amazon.com/free/" target="_blank">AWS Free Tier</a> — 12 months free access to core services</li>
+<li><a href="https://www.youtube.com/@AmazonWebServices" target="_blank">AWS YouTube Channel</a> — Official tutorials, re:Invent talks, demos</li>
+<li><a href="https://aws.amazon.com/certification/" target="_blank">AWS Certifications</a> — Cloud Practitioner, Solutions Architect, DevOps Engineer</li>
+<li><a href="https://www.reddit.com/r/aws/" target="_blank">Reddit r/aws</a> — AWS community discussions and tips</li>
+<li><a href="https://github.com/open-guides/og-aws" target="_blank">Open Guide to AWS (GitHub)</a> — Community-curated practical AWS guide</li>
+<li><a href="https://workshops.aws/" target="_blank">AWS Workshops</a> — Free hands-on workshop labs</li>
+<li><a href="https://aws.amazon.com/blogs/" target="_blank">AWS Blog</a> — Latest news, best practices, and architecture guides</li>
+</ul>
+</div>
+
+</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:'default'});</script>
+</body>
+</html>
